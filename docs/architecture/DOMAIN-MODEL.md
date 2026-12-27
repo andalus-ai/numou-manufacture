@@ -46,4 +46,4 @@ DRAFT → PLANNED → RELEASED → IN_PROGRESS ↔ PAUSED → COMPLETED → CLOS
 
 Cancellation is permitted only through guarded transitions and must retain reason, actor and audit context. Reopening a completed/closed order is not a generic status toggle; use a correction/revision workflow with explicit authorization.
 
-Operation execution has its own lifecycle and must not be conflated with the order lifecycle. Exact transition rules will be finalized with aggregate tests in the first domain milestone.
+Operation execution has its own lifecycle and must not be conflated with the order lifecycle. The initial domain implementation supports QUEUED → SETUP → RUNNING ↔ PAUSED → COMPLETED, with direct QUEUED → RUNNING when setup is not required and guarded cancellation. A routing revision is an immutable ordered snapshot with unique operation sequence and code. Parallel branches, predecessor dependencies, alternate resources and explicit rework loops remain future extensions; the current list is a simple ordered baseline, not a claim to model every process topology.
