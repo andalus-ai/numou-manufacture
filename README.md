@@ -2,7 +2,7 @@
 
 Numou Manufacture is the industry-neutral manufacturing capability for the Numou ecosystem. It owns manufacturing planning, execution, production genealogy, process evidence and manufacturing quality outcomes while composing with Product, Supply Chain, Project, Workforce, Asset, Document and Finance through explicit public contracts.
 
-**Status:** Architecture baseline; implementation not yet verified.
+**Status:** M1 domain foundation started. Quantity, typed order/routing references and a guarded manufacturing-order lifecycle are implemented; routing definitions, operation execution, genealogy, build and CI remain outstanding.
 
 ## Mission
 
@@ -27,7 +27,7 @@ numou-manufacture/
 └── manufacture-adapter/      # Infrastructure adapters; framework-specific code stays here
 ```
 
-The first implementation milestone should establish the domain foundation and architecture tests before adding persistence, REST, messaging or a Quarkus runtime. The shared Maven parent is `tech.kayys.numou:numou-parent`; do not depend on a sibling repository's relative filesystem path.
+The first implementation milestone establishes domain foundations and architecture tests before adding persistence, REST, messaging or a Quarkus runtime. The shared Maven parent is `tech.kayys.numou:numou-parent`; verify its availability in a clean checkout before treating this repository as independently reproducible.
 
 ## Core ownership
 
@@ -43,12 +43,20 @@ It does **not** own:
 - Financial ledger, costing policy authority, payment, AP/AR or settlement — Finance. Manufacture publishes actual consumption/output/labor/machine facts and cost-allocation inputs.
 - Shipment, carrier and delivery lifecycle — Logistics.
 
+## Implemented domain baseline
+
+- `Quantity`: exact `BigDecimal` arithmetic with explicit unit code; implicit cross-unit arithmetic is rejected.
+- `ManufacturingOrderId` and `RoutingRevisionRef`: validated opaque references.
+- `ManufacturingOrder`: draft → released → in-progress → completed lifecycle, guarded cancellation, time ordering, revision pinning and good-output validation.
+- JUnit tests cover lifecycle transitions, unit safety, exact decimal arithmetic and terminal cancellation.
+
+These are initial primitives, not a complete manufacturing domain or a production-ready release.
+
 ## Design principles
 
 - Keep domain code framework-neutral and free of Quarkus, Jakarta, Hibernate, Mutiny, Jackson, brokers and provider SDKs.
 - Reference external capabilities by stable IDs and versioned contracts; never reuse their persistence entities.
 - Make tenant and actor context explicit at application boundaries, not as accidental domain coupling.
-- Model planned, released, started, paused, completed, closed and cancelled states with guarded transitions and auditable reasons.
 - Preserve lot/serial genealogy, unit-of-measure precision, revision snapshots and event ordering.
 - Support modular monolith and distributed deployments with the same domain/application contracts.
 - Treat industry, jurisdiction, safety, quality and regulatory policies as explicit, versioned profiles.
@@ -56,4 +64,4 @@ It does **not** own:
 
 ## Build
 
-The root Maven project aggregates the capability modules and inherits the published Numou parent. Verify the parent/BOM availability and run the module reactor in a clean checkout before treating the build as independently reproducible.
+The root Maven project aggregates the capability modules and inherits the Numou parent. Verify parent/BOM availability and run the module reactor in a clean checkout before treating the build as independently reproducible.
