@@ -2,7 +2,7 @@
 
 Numou Manufacture is the industry-neutral manufacturing capability for the Numou ecosystem. It owns manufacturing planning, execution, production genealogy, process evidence and manufacturing quality outcomes while composing with Product, Supply Chain, Project, Workforce, Asset, Document and Finance through explicit public contracts.
 
-**Status:** M1 domain foundation started. Quantity, typed order/routing references and a guarded manufacturing-order lifecycle are implemented; routing definitions, operation execution, genealogy, build and CI remain outstanding.
+**Status:** M1 domain foundation in progress. Quantity, manufacturing-order lifecycle, immutable routing revisions, operation execution, immutable production reports and lot/serial genealogy records have initial domain implementations and unit tests. Build/CI evidence and several advanced invariants remain outstanding.
 
 ## Mission
 
@@ -50,7 +50,9 @@ It does **not** own:
 - `ManufacturingOrder`: draft → released → in-progress → completed lifecycle, guarded cancellation, time ordering, revision pinning and good-output validation.
 - `RoutingDefinitionRevision` and `OperationDefinition`: immutable, sequence-ordered routing snapshots with unique operation sequence/code validation.
 - `OperationExecution`: queued/setup/running/paused/completed/cancelled lifecycle, pinned routing revision, and guarded timestamp ordering.
-- JUnit tests cover order and operation lifecycles, routing immutability, duplicate detection, unit safety and exact decimal arithmetic.
+- `ProductionReport`: immutable good/scrap/rework quantities, labor/machine durations and explicit supersession reference for corrections.
+- `GenealogyRecord`: immutable many-to-many input/output lot links supporting merge and split transformations, with explicit quantities and process provenance.
+- JUnit tests cover order and operation lifecycles, routing immutability, production-report validation/correction references, genealogy split/merge structure, unit safety and exact decimal arithmetic.
 
 These are initial primitives, not a complete manufacturing domain or a production-ready release.
 
@@ -59,7 +61,7 @@ These are initial primitives, not a complete manufacturing domain or a productio
 - Keep domain code framework-neutral and free of Quarkus, Jakarta, Hibernate, Mutiny, Jackson, brokers and provider SDKs.
 - Reference external capabilities by stable IDs and versioned contracts; never reuse their persistence entities.
 - Make tenant and actor context explicit at application boundaries, not as accidental domain coupling.
-- Preserve lot/serial genealogy, unit-of-measure precision, revision snapshots and event ordering.
+- Preserve lot/serial genealogy, unit-of-measure precision, revision snapshots and event ordering. Genealogy references are opaque: Product/Supply Chain remain authoritative for lot identity and stock movements.
 - Support modular monolith and distributed deployments with the same domain/application contracts.
 - Treat industry, jurisdiction, safety, quality and regulatory policies as explicit, versioned profiles.
 - Never claim production readiness from repository creation or architecture documentation alone.
