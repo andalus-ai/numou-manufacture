@@ -2,7 +2,7 @@
 
 Numou Manufacture is the industry-neutral manufacturing capability for the Numou ecosystem. It owns manufacturing planning, execution, production genealogy, process evidence and manufacturing quality outcomes while composing with Product, Supply Chain, Project, Workforce, Asset, Document and Finance through explicit public contracts.
 
-**Status:** M1 domain foundation in progress. Quantity, manufacturing-order lifecycle, immutable routing revisions, operation execution, immutable production reports and lot/serial genealogy records have initial domain implementations and unit tests. Build/CI evidence and several advanced invariants remain outstanding.
+**Status:** M1 domain foundation and the first M2 material-execution slice are in progress. Initial pure-domain models and unit tests cover order/routing/operation execution, production reporting, genealogy, material requirements, issue/consumption/return facts and planned-versus-actual material variance. Build/CI evidence and advanced cross-record invariants remain outstanding.
 
 ## Mission
 
@@ -51,8 +51,8 @@ It does **not** own:
 - `RoutingDefinitionRevision` and `OperationDefinition`: immutable, sequence-ordered routing snapshots with unique operation sequence/code validation.
 - `OperationExecution`: queued/setup/running/paused/completed/cancelled lifecycle, pinned routing revision, and guarded timestamp ordering.
 - `ProductionReport`: immutable good/scrap/rework quantities, labor/machine durations and explicit supersession reference for corrections.
-- `GenealogyRecord`: immutable many-to-many input/output lot links supporting merge and split transformations, with explicit quantities and process provenance.
-- JUnit tests cover order and operation lifecycles, routing immutability, production-report validation/correction references, genealogy split/merge structure, unit safety and exact decimal arithmetic.
+- `GenealogyRecord`: immutable many-to-many input/output lot links supporting merge and split transformations, with explicit quantities and process provenance.\n- `MaterialRequirement`, `MaterialIssue`, `MaterialConsumption` and `MaterialReturn`: immutable planned/actual material facts linked to opaque Supply Chain movement references; they do not reserve or mutate stock.\n- `MaterialVariance`: planned-versus-actual comparison with explicit over/under/on-plan direction and non-negative magnitude.
+- JUnit tests cover order and operation lifecycles, routing immutability, production-report validation/correction references, genealogy split/merge structure, material fact validation and variance direction, unit safety and exact decimal arithmetic.
 
 These are initial primitives, not a complete manufacturing domain or a production-ready release.
 
