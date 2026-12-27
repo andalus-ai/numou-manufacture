@@ -48,7 +48,9 @@ It does **not** own:
 - `Quantity`: exact `BigDecimal` arithmetic with explicit unit code; implicit cross-unit arithmetic is rejected.
 - `ManufacturingOrderId` and `RoutingRevisionRef`: validated opaque references.
 - `ManufacturingOrder`: draft → released → in-progress → completed lifecycle, guarded cancellation, time ordering, revision pinning and good-output validation.
-- JUnit tests cover lifecycle transitions, unit safety, exact decimal arithmetic and terminal cancellation.
+- `RoutingDefinitionRevision` and `OperationDefinition`: immutable, sequence-ordered routing snapshots with unique operation sequence/code validation.
+- `OperationExecution`: queued/setup/running/paused/completed/cancelled lifecycle, pinned routing revision, and guarded timestamp ordering.
+- JUnit tests cover order and operation lifecycles, routing immutability, duplicate detection, unit safety and exact decimal arithmetic.
 
 These are initial primitives, not a complete manufacturing domain or a production-ready release.
 
