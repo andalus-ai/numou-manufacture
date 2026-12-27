@@ -17,9 +17,12 @@
 - [x] Implement initial manufacturing-order lifecycle aggregate with guarded transitions.
 - [x] Implement immutable routing revision snapshots and validated operation sequence.
 - [x] Implement initial operation execution lifecycle (setup/run/pause/resume/complete/cancel).
-- [ ] Implement production reporting facts.
-- [ ] Implement genealogy model for lot/serial split, merge and rework.
+- [x] Implement immutable production quantity/time reports for good output, scrap and rework.
+- [ ] Add report correction chain validation and order/operation reconciliation.
+- [x] Implement immutable many-to-many lot genealogy records supporting split/merge transformations.
+- [ ] Add explicit rework lineage and genealogy traversal/query contracts.
 - [ ] Add architecture tests proving domain purity and dependency direction.
+- [ ] Add cross-report reconciliation, genealogy integrity and tenant-isolation tests.
 - [ ] Run domain tests and full Maven reactor in a clean checkout; record evidence.
 
 ## M2 — Material execution and production control
