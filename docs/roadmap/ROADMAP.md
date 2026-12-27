@@ -15,8 +15,9 @@
 - [x] Implement typed manufacturing-order ID and routing-revision reference.
 - [x] Implement exact decimal quantity value object with explicit unit code.
 - [x] Implement initial manufacturing-order lifecycle aggregate with guarded transitions.
-- [ ] Implement revisioned manufacturing definition/routing and operation sequence.
-- [ ] Implement operation execution lifecycle and production reporting facts.
+- [x] Implement immutable routing revision snapshots and validated operation sequence.
+- [x] Implement initial operation execution lifecycle (setup/run/pause/resume/complete/cancel).
+- [ ] Implement production reporting facts.
 - [ ] Implement genealogy model for lot/serial split, merge and rework.
 - [ ] Add architecture tests proving domain purity and dependency direction.
 - [ ] Run domain tests and full Maven reactor in a clean checkout; record evidence.
