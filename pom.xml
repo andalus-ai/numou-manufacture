@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>tech.kayys.numou</groupId><artifactId>numou-parent</artifactId><version>0.1.0-SNAPSHOT</version><relativePath/></parent>
+  <artifactId>numou-manufacture</artifactId><packaging>pom</packaging>
+  <name>Numou Manufacture</name>
+  <description>Industry-neutral manufacturing planning, execution, genealogy and quality capability.</description>
+  <modules><module>manufacture-domain</module><module>manufacture-application</module><module>manufacture-spi</module><module>manufacture-adapter</module></modules>
+</project>
