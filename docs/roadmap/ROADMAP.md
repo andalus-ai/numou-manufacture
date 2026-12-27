@@ -1,22 +1,25 @@
 # Numou Manufacture Roadmap
 
-**Current status:** Architecture baseline only. No source migration, build, CI, publication or production readiness is implied.
+**Current status:** M1 domain foundation started. A first slice of pure-domain source and unit tests exists; no successful clean build, CI run, source migration, publication or production readiness is implied.
 
 ## M0 — Ownership and architecture baseline
 - [x] Establish canonical repository and mission.
 - [x] Define ownership and explicit non-ownership.
 - [x] Define bounded contexts, integration boundaries and extension policy.
-- [ ] Reconcile Core capability catalog and Domain Capability Matrix.
+- [x] Register the capability in the Numou catalog and Domain Capability Matrix.
 - [ ] Audit manufacturing-related source in the legacy Numou monorepo and Supply Chain repository; produce source-to-target inventory before any transfer/deletion.
 
 ## M1 — Pure domain foundation
 - [ ] Verify shared Maven parent and BOM coordinates in a clean environment.
-- [ ] Establish root reactor and domain/application/SPI/adapter module boundaries.
-- [ ] Implement strongly typed IDs and quantity/UoM value objects with precision tests.
-- [ ] Implement revisioned manufacturing definition/routing and manufacturing-order aggregate.
+- [x] Establish root reactor and domain/application/SPI/adapter module boundaries.
+- [x] Implement typed manufacturing-order ID and routing-revision reference.
+- [x] Implement exact decimal quantity value object with explicit unit code.
+- [x] Implement initial manufacturing-order lifecycle aggregate with guarded transitions.
+- [ ] Implement revisioned manufacturing definition/routing and operation sequence.
 - [ ] Implement operation execution lifecycle and production reporting facts.
 - [ ] Implement genealogy model for lot/serial split, merge and rework.
 - [ ] Add architecture tests proving domain purity and dependency direction.
+- [ ] Run domain tests and full Maven reactor in a clean checkout; record evidence.
 
 ## M2 — Material execution and production control
 - [ ] Material requirements, issue/return/consumption records and idempotency.
