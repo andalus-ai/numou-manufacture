@@ -34,9 +34,9 @@ Industry extensions may define additional process semantics while reusing stable
 - Operations may have predecessor constraints, alternate resources, parallel branches, setup/run/teardown phases and explicit rework loops.
 - Planned quantity, issued quantity, consumed quantity, returned quantity, good output, scrap and rework are distinct measures.
 - Every quantity is paired with a UoM and defined precision/rounding policy. Avoid double/binary floating point.
-- Lot/serial genealogy is many-to-many: multiple inputs may produce multiple outputs, with split/merge/rework and transformation evidence.
+- Lot/serial genealogy is many-to-many: multiple inputs may produce multiple outputs, with split/merge/rework and transformation evidence. Each transformation record stores opaque lot references and explicit quantities; input and output units may differ because process conversion is valid. Lot identity and stock balance remain external authorities.
 - Work center is a manufacturing resource/capability abstraction, not a duplicate enterprise Asset.
-- Production reports are immutable or corrected through explicit revisions/reversals once accepted/closed.
+- Production reports are immutable facts; a correction is a new report that references the superseded report. A report captures good, scrap and rework quantities in one output unit plus labor and machine durations. A production report is not itself a stock movement or accounting posting.
 - OEE is a derived metric from availability, performance and quality facts; do not store one opaque OEE number as the source of truth.
 - Quality disposition (accept, reject, rework, conditional release, quarantine) is explicit and evidence-backed. Legal/regulatory release remains subject to configured competent authority.
 
@@ -46,4 +46,4 @@ DRAFT → PLANNED → RELEASED → IN_PROGRESS ↔ PAUSED → COMPLETED → CLOS
 
 Cancellation is permitted only through guarded transitions and must retain reason, actor and audit context. Reopening a completed/closed order is not a generic status toggle; use a correction/revision workflow with explicit authorization.
 
-Operation execution has its own lifecycle and must not be conflated with the order lifecycle. The initial domain implementation supports QUEUED → SETUP → RUNNING ↔ PAUSED → COMPLETED, with direct QUEUED → RUNNING when setup is not required and guarded cancellation. A routing revision is an immutable ordered snapshot with unique operation sequence and code. Parallel branches, predecessor dependencies, alternate resources and explicit rework loops remain future extensions; the current list is a simple ordered baseline, not a claim to model every process topology.
+Operation execution has its own lifecycle and must not be conflated with the order lifecycle. The initial domain implementation supports QUEUED → SETUP → RUNNING ↔ PAUSED → COMPLETED, with direct QUEUED → RUNNING when setup is not required and guarded cancellation. A routing revision is an immutable ordered snapshot with unique operation sequence and code. Parallel branches, predecessor dependencies, alternate resources and explicit rework loops remain future extensions; the current list is a simple ordered baseline, not a claim to model every process topology. Initial immutable production-report and genealogy-record value models now exist; query/traversal, cross-record reconciliation and rework lineage remain future work.
