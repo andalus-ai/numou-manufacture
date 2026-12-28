@@ -26,7 +26,7 @@
 - [ ] Run domain tests and full Maven reactor in a clean checkout; record evidence.
 
 ## M2 — Material execution and production control
-- [x] Initial material requirement, issue, consumption and return fact models with explicit idempotency keys and external movement references.\n- [x] Planned-versus-actual material variance calculation with explicit direction.\n- [ ] Enforce idempotency at application/persistence boundary and add duplicate-delivery tests.\n- [ ] Reconcile cumulative returns against issue quantities and consumption against issue/return balances.
+- [x] Initial material requirement, issue, consumption and return fact models with explicit idempotency keys and external movement references.\n- [x] Planned-versus-actual material variance calculation with explicit direction.\n- [x] Add Supply Chain reservation outbound port and application orchestration carrying an idempotency key (downstream adapter must deduplicate retries).\n- [x] Add deterministic issue-level reconciliation for issued, consumed, returned and unaccounted quantities, including over-accounting and tenant/order/source validation.\n- [ ] Enforce durable idempotency at application/persistence boundary and add duplicate-delivery/concurrency tests.\n- [ ] Reconcile cumulative returns against issue quantities and consumption against issue/return balances.
 - [ ] Reservation/availability integration with Supply Chain public contracts (Manufacture emits requests; Supply Chain remains reservation authority).
 - [ ] Dispatch and scheduling policy SPI; no premature optimizer dependency.
 - [ ] Downtime, setup, labor and machine-time facts.
