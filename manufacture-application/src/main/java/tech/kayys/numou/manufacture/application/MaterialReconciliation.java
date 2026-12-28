@@ -21,6 +21,10 @@ public final class MaterialReconciliation {
         Quantity consumed = Quantity.of("0", issue.issuedQuantity().unitCode());
         for (MaterialConsumption fact : consumptions) {
             requireSameIssue(issue, fact.tenantId(), fact.manufacturingOrderId().value(), fact.sourceIssueRef());
+            if (!issue.requirementCode().equals(fact.requirementCode())
+                    || !issue.componentProductRef().equals(fact.componentProductRef())) {
+                throw new IllegalArgumentException("consumption does not match the issue material requirement");
+            }
             consumed = consumed.plus(fact.consumedQuantity());
         }
         Quantity returned = Quantity.of("0", issue.issuedQuantity().unitCode());
